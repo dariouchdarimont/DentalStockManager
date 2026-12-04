@@ -18,9 +18,10 @@ echo.
 echo [OK] Compilation terminee.
 echo L'executable se trouve dans : dist\DentalStockManager.exe
 echo Il n'a plus besoin de Python : copiez-le ou vous voulez.
-echo Pour lancer l'application : double-clic sur DentalStockManager.exe
+echo La base de donnees sera creee dans le dossier data a cote de l'exe.
 echo.
-pause
+echo Lancement de l'application...
+start "" "dist\DentalStockManager.exe"
 exit /b 0
 
 :sanspython
