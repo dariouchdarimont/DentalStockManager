@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stocks — DentalStockManager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-gauche">
+      <a class="logo" href="/">🦷 DentalStockManager</a>
+      <nav>
+        <a href="/" class="actif">Stocks</a>
+        <a href="/nouveau-stock.html">Nouveau stock</a>
+        <a href="/historique.html">Historique</a>
+        <a href="/etiquettes.html">Étiquettes</a>
+      </nav>
+    </div>
+    <button id="btn-prendre" class="btn btn-prendre">PRENDRE ARTICLES</button>
+  </header>
+
+  <main class="contenu">
+    <div class="barre-titre">
+      <h1>Stock actuel</h1>
+      <div class="barre-actions">
+        <a class="btn btn-secondaire" href="/api/export">⬇ Exporter (Excel)</a>
+        <a class="btn btn-principal" href="/nouveau-stock.html">＋ Nouveau stock</a>
+      </div>
+    </div>
+
+    <div id="statistiques" class="statistiques"></div>
+
+    <div class="filtres">
+      <input id="recherche" type="search" placeholder="Rechercher une désignation ou une étiquette…">
+      <select id="filtre-categorie">
+        <option value="">Toutes les catégories</option>
+      </select>
+      <select id="filtre-statut">
+        <option value="">Tous les statuts</option>
+        <option value="alerte">En alerte (stock bas ou rupture)</option>
+        <option value="bas">Stock bas</option>
+        <option value="rupture">Rupture</option>
+        <option value="bientot">Bientôt expiré</option>
+        <option value="expire">Expiré</option>
+      </select>
+    </div>
+
+    <div class="tableau-conteneur">
+      <table id="table-stocks">
+        <thead>
+          <tr>
+            <th>Étiquette</th>
+            <th>Désignation</th>
+            <th>Catégorie</th>
+            <th>Quantité</th>
+            <th>Seuil</th>
+            <th>Expiration</th>
+            <th>Statut</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="vide-stocks" class="vide masque">
+        Aucun stock enregistré. <a href="/nouveau-stock.html">Créer le premier stock</a>.
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-reappro" class="overlay masque">
+    <div class="popup petit" role="dialog" aria-modal="true">
+      <div class="popup-entete">
+        <h2>Réapprovisionner</h2>
+        <button type="button" class="btn-fermer" id="btn-fermer-reappro" title="Fermer">✕</button>
+      </div>
+      <p class="popup-aide" id="reappro-designation"></p>
+      <form id="form-reappro">
+        <label>Quantité ajoutée
+          <input type="number" id="reappro-quantite" min="1" step="1" value="1" required>
+        </label>
+        <label>Nouvelle date d'expiration <span class="option">(facultative — remplace l'actuelle)</span>
+          <input type="date" id="reappro-expiration">
+        </label>
+        <label>Note <span class="option">(facultative)</span>
+          <input type="text" id="reappro-note" maxlength="200" placeholder="Ex. : nouvelle livraison…">
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-secondaire" id="btn-annuler-reappro">Annuler</button>
+          <button type="submit" class="btn btn-principal">Ajouter au stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/page-stocks.js"></script>
+</body>
+</html>

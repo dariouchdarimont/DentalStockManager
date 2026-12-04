@@ -5,6 +5,11 @@ fonctionner sur l'ordinateur de la réserve, relié à un lecteur d'étiquettes 
 
 **Toute l'interface est en français.**
 
+> **Deux versions sont disponibles :**
+> - **Version Node.js** (ce dossier, port 3000) — voir ci-dessous
+> - **Version Python** (dossier [`python/`](python/), port 3001) — mêmes
+>   fonctionnalités et même interface, voir [`python/README.md`](python/README.md)
+
 ## Fonctionnalités
 
 - **Page Stocks (accueil)** : vue de tout le stock avec quantités actuelles et dates

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouveau stock — DentalStockManager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-gauche">
+      <a class="logo" href="/">🦷 DentalStockManager</a>
+      <nav>
+        <a href="/">Stocks</a>
+        <a href="/nouveau-stock.html" class="actif">Nouveau stock</a>
+        <a href="/historique.html">Historique</a>
+        <a href="/etiquettes.html">Étiquettes</a>
+      </nav>
+    </div>
+    <button id="btn-prendre" class="btn btn-prendre">PRENDRE ARTICLES</button>
+  </header>
+
+  <main class="contenu etroit">
+    <div class="barre-titre">
+      <h1 id="titre-page">Nouveau stock</h1>
+    </div>
+
+    <div id="erreur-form" class="erreur-form masque"></div>
+
+    <form id="form-stock" class="carte formulaire">
+      <label>Désignation <span class="option">*</span>
+        <input id="champ-nom" type="text" required maxlength="200" placeholder="Ex. : Boîte de gants taille S">
+      </label>
+
+      <label>Catégorie <span class="option">(ex. : Gants, Composite, Instruments…)</span>
+        <div class="ligne-categorie">
+          <select id="choix-categorie">
+            <option value="">— Aucune —</option>
+          </select>
+          <button type="button" id="btn-nouvelle-categorie" class="btn btn-secondaire">＋ Nouvelle</button>
+        </div>
+        <input id="champ-nouvelle-categorie" type="text" class="masque" maxlength="100"
+               placeholder="Nom de la nouvelle catégorie…">
+      </label>
+
+      <div class="deux-colonnes">
+        <label id="label-quantite">Quantité initiale
+          <input id="champ-quantite" type="number" min="0" step="1" value="0">
+        </label>
+        <label>Seuil d'alerte de stock bas
+          <input id="champ-seuil" type="number" min="0" step="1" value="0">
+        </label>
+      </div>
+
+      <label>Date d'expiration <span class="option">(facultative)</span>
+        <input id="champ-expiration" type="date">
+      </label>
+
+      <p class="aide" id="aide-etiquette">
+        Une étiquette au format S-000-0000 sera attribuée automatiquement à la création,
+        puis imprimable depuis la page « Étiquettes ».
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-tertiaire" href="/">Annuler</a>
+        <button type="submit" class="btn btn-principal" id="btn-enregistrer">Créer le stock</button>
+      </div>
+    </form>
+
+    <div id="confirmation" class="carte confirmation masque">
+      <h2>Stock créé ✔</h2>
+      <div class="confirmation-corps">
+        <img id="img-qrcode" alt="Étiquette 2D (QR code)">
+        <div>
+          <p class="etiquette-grand" id="conf-etiquette"></p>
+          <p id="conf-nom" style="font-weight:600; margin:0 0 10px;"></p>
+          <p class="aide">Imprimez cette étiquette et collez-la sur l'emplacement du produit :
+            le scanner la lira directement.</p>
+          <div class="actions" style="justify-content:flex-start;">
+            <a id="lien-imprimer" class="btn btn-principal" href="#">🖨 Imprimer cette étiquette</a>
+            <button id="btn-autre" class="btn btn-secondaire">Créer un autre stock</button>
+            <a class="btn btn-tertiaire" href="/">Retour aux stocks</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bloc-reappro" class="carte masque" style="margin-top:20px;">
+      <h2 style="margin-top:0;">Réapprovisionnement</h2>
+      <p class="aide" id="reappro-actuel"></p>
+      <form id="form-reappro" class="formulaire">
+        <div class="deux-colonnes">
+          <label>Quantité ajoutée
+            <input id="reappro-quantite" type="number" min="1" step="1" value="1" required>
+          </label>
+          <label>Nouvelle date d'expiration <span class="option">(facultative)</span>
+            <input id="reappro-expiration" type="date">
+          </label>
+        </div>
+        <label>Note <span class="option">(facultative)</span>
+          <input id="reappro-note" type="text" maxlength="200" placeholder="Ex. : livraison du…">
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn btn-principal">Ajouter au stock</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/page-form.js"></script>
+</body>
+</html>

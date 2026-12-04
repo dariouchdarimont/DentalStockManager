@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique — DentalStockManager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-gauche">
+      <a class="logo" href="/">🦷 DentalStockManager</a>
+      <nav>
+        <a href="/">Stocks</a>
+        <a href="/nouveau-stock.html">Nouveau stock</a>
+        <a href="/historique.html" class="actif">Historique</a>
+        <a href="/etiquettes.html">Étiquettes</a>
+      </nav>
+    </div>
+    <button id="btn-prendre" class="btn btn-prendre">PRENDRE ARTICLES</button>
+  </header>
+
+  <main class="contenu">
+    <div class="barre-titre">
+      <h1>Historique des mouvements</h1>
+      <div class="barre-actions">
+        <a class="btn btn-secondaire" href="/api/export">⬇ Exporter (Excel)</a>
+      </div>
+    </div>
+
+    <div class="filtres">
+      <input id="recherche-hist" type="search" placeholder="Rechercher (désignation, étiquette, note)…">
+      <select id="filtre-type">
+        <option value="">Tous les types</option>
+        <option value="Création">Création</option>
+        <option value="Modification">Modification</option>
+        <option value="Réapprovisionnement">Réapprovisionnement</option>
+        <option value="Sortie">Sortie</option>
+        <option value="Suppression">Suppression</option>
+      </select>
+    </div>
+
+    <div class="tableau-conteneur">
+      <table id="table-historique">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Étiquette</th>
+            <th>Désignation</th>
+            <th>Catégorie</th>
+            <th>Quantité</th>
+            <th>Quantité après</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="vide-historique" class="vide masque">Aucun mouvement enregistré pour le moment.</div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/page-historique.js"></script>
+</body>
+</html>
