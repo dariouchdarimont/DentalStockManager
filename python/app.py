@@ -10,7 +10,11 @@ Démarrage :  python app.py  →  http://localhost:3001
 import io
 import os
 import re
+import socket
 import sys
+import threading
+import time
+import webbrowser
 from datetime import date
 
 from flask import Flask, Response, jsonify, request, send_from_directory
@@ -436,7 +440,41 @@ def api_export():
     )
 
 
+def ouvrir_navigateur_quand_pret(port, url):
+    """Ouvre le navigateur dès que le serveur répond (mode exe compilé)."""
+    limite = time.time() + 30
+    while time.time() < limite:
+        try:
+            with socket.create_connection(('127.0.0.1', port), timeout=1):
+                try:
+                    webbrowser.open(url)
+                except Exception:
+                    pass
+                return
+        except OSError:
+            time.sleep(0.5)
+
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 3001))
-    print(f'DentalStockManager (Python) démarré : http://localhost:{port}')
-    app.run(host='0.0.0.0', port=port)
+    url = f'http://localhost:{port}'
+    print(f'DentalStockManager (Python) démarré : {url}')
+    print("Laissez cette fenêtre OUVERTE pendant l'utilisation de l'application.")
+    print('Pour arrêter : fermez cette fenêtre ou appuyez sur Ctrl+C.')
+    if getattr(sys, 'frozen', False):
+        minuteur = threading.Timer(0.5, ouvrir_navigateur_quand_pret,
+                                   args=(port, url))
+        minuteur.daemon = True
+        minuteur.start()
+    try:
+        app.run(host='0.0.0.0', port=port)
+    except OSError as e:
+        print()
+        print(f'[ERREUR] Impossible de démarrer : {e}')
+        print(f'Le port {port} est peut-être déjà utilisé (autre instance de')
+        print("l'application ?). Fermez l'autre instance ou redémarrez le PC.")
+        input('Appuyez sur Entrée pour fermer cette fenêtre...')
+    except Exception as e:
+        print()
+        print(f'[ERREUR] {e}')
+        input('Appuyez sur Entrée pour fermer cette fenêtre...')
