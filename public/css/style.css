@@ -160,6 +160,19 @@ body {
 .puce-stat.stat-alerte .puce-valeur { color: var(--couleur-alerte); }
 .puce-stat.stat-danger .puce-valeur { color: var(--couleur-danger); }
 .puce-stat.stat-ok .puce-valeur { color: var(--couleur-ok); }
+button.puce-stat {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+button.puce-stat:hover { border-color: var(--couleur-principale); }
+.puce-stat.actif {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.25);
+}
 
 /* ---------- Filtres ---------- */
 .filtres {

@@ -29,7 +29,12 @@ function stocksFiltres() {
   return stocks.filter((s) => {
     if (q && !s.nom.toLowerCase().includes(q) && !s.etiquette.toLowerCase().includes(q)) return false;
     if (cat && String(s.categorie_id || '') !== cat) return false;
-    if (st && s.statut.code !== st) return false;
+    if (st) {
+      const correspond = st === 'alerte'
+        ? (s.statut.code === 'bas' || s.statut.code === 'rupture')
+        : s.statut.code === st;
+      if (!correspond) return false;
+    }
     return true;
   });
 }
@@ -76,22 +81,50 @@ function joursExpiration(dateIso) {
   return Math.round((exp - auj) / 86400000);
 }
 
+const STATISTIQUES = [
+  { filtre: '', libelle: 'Références', classe: '', calcul: () => stocks.length },
+  {
+    filtre: 'alerte',
+    libelle: 'En alerte de stock',
+    classe: 'stat-alerte',
+    calcul: () => stocks.filter((s) => s.statut.code === 'bas' || s.statut.code === 'rupture').length,
+  },
+  {
+    filtre: 'expire',
+    libelle: 'Expirés',
+    classe: 'stat-danger',
+    calcul: () => stocks.filter((s) => s.statut.code === 'expire').length,
+  },
+  {
+    filtre: 'bientot',
+    libelle: 'Expirent bientôt',
+    classe: 'stat-alerte',
+    calcul: () => stocks.filter((s) => s.statut.code === 'bientot').length,
+  },
+];
+
 function rendreStatistiques() {
-  const stats = [
-    { valeur: stocks.length, libelle: 'Références', classe: '' },
-    {
-      valeur: stocks.filter((s) => s.statut.code === 'bas' || s.statut.code === 'rupture').length,
-      libelle: 'En alerte de stock',
-      classe: 'stat-alerte',
-    },
-    { valeur: stocks.filter((s) => s.statut.code === 'expire').length, libelle: 'Expirés', classe: 'stat-danger' },
-    { valeur: stocks.filter((s) => s.statut.code === 'bientot').length, libelle: 'Expirent bientôt', classe: 'stat-alerte' },
-  ];
-  document.getElementById('statistiques').innerHTML = stats.map((s) => `
-    <div class="puce-stat ${s.classe}">
-      <span class="puce-valeur">${s.valeur}</span>
+  const actif = filtreStatut.value;
+  const conteneur = document.getElementById('statistiques');
+  conteneur.innerHTML = STATISTIQUES.map((s) => `
+    <button type="button" class="puce-stat ${s.classe} ${actif === s.filtre ? 'actif' : ''}"
+            data-filtre="${s.filtre}" title="Cliquer pour filtrer">
+      <span class="puce-valeur">${s.calcul()}</span>
       <span class="puce-libelle">${s.libelle}</span>
-    </div>`).join('');
+    </button>`).join('');
+  conteneur.querySelectorAll('.puce-stat').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      const valeur = bouton.dataset.filtre;
+      if (valeur === '') {
+        recherche.value = '';
+        filtreCategorie.value = '';
+        filtreStatut.value = '';
+      } else {
+        filtreStatut.value = filtreStatut.value === valeur ? '' : valeur;
+      }
+      rendre();
+    });
+  });
 }
 
 /* ---------- Réapprovisionnement ---------- */
