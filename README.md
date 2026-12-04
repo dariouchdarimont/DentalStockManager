@@ -28,7 +28,8 @@ fonctionner sur l'ordinateur de la réserve, relié à un lecteur d'étiquettes 
 
 ## Installation sur l'ordinateur de la réserve
 
-Prérequis : [Node.js](https://nodejs.org/) (version 18 ou plus).
+Prérequis : [Node.js](https://nodejs.org/) (version 22.5 ou plus — la version **LTS** est recommandée).
+Aucune compilation ni outil supplémentaire (Python, Visual Studio…) n'est nécessaire.
 
 ```bash
 npm install
@@ -64,7 +65,7 @@ puis `npm install` et `npm start`.
 ## Technologies
 
 - Node.js + Express (serveur local, aucune donnée ne sort du cabinet)
-- SQLite (better-sqlite3) pour le stockage
+- SQLite intégré à Node.js (node:sqlite) pour le stockage — sans compilation native
 - QR Code (qrcode) pour les étiquettes 2D
 - SheetJS (xlsx) pour l'export Excel
 - Interface web en HTML/CSS/JS vanilla, sans dépendance externe (fonctionne hors ligne)

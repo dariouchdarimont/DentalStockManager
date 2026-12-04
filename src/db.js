@@ -7,8 +7,18 @@ const Database = require('better-sqlite3');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
-const db = new Database(path.join(DATA_DIR, 'dentalstock.db'));
-db.pragma('journal_mode = WAL');
+function ouvrirBase(chemin) {
+  try {
+    const { DatabaseSync } = require('node:sqlite');
+    return new DatabaseSync(chemin);
+  } catch {
+    const Database = require('better-sqlite3');
+    return new Database(chemin);
+  }
+}
+
+const db = ouvrirBase(path.join(DATA_DIR, 'dentalstock.db'));
+db.exec('PRAGMA journal_mode = WAL');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS categories (
