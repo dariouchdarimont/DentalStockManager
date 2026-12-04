@@ -188,6 +188,8 @@ async function supprimerStock(id) {
 recherche.addEventListener('input', rendre);
 filtreCategorie.addEventListener('change', rendre);
 filtreStatut.addEventListener('change', rendre);
+window.addEventListener('stock-modifie', charger);
+setInterval(charger, 30000);
 document.getElementById('btn-fermer-reappro').addEventListener('click', fermerModalReappro);
 document.getElementById('btn-annuler-reappro').addEventListener('click', fermerModalReappro);
 document.getElementById('modal-reappro').addEventListener('mousedown', (e) => {

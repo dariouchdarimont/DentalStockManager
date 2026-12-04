@@ -61,5 +61,6 @@ function rendre() {
 
 rechercheHist.addEventListener('input', rendre);
 filtreType.addEventListener('change', rendre);
+window.addEventListener('stock-modifie', charger);
 
 charger();

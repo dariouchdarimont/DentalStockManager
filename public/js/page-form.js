@@ -62,10 +62,25 @@ async function chargerStock() {
 
   const bloc = document.getElementById('bloc-reappro');
   bloc.classList.remove('masque');
+  majTexteReappro();
+  document.getElementById('reappro-expiration').value = stockEnEdition.date_expiration || '';
+}
+
+function majTexteReappro() {
+  if (!stockEnEdition) return;
   document.getElementById('reappro-actuel').textContent =
     `${stockEnEdition.nom} (${stockEnEdition.etiquette}) — quantité actuelle : ${stockEnEdition.quantite}` +
     (stockEnEdition.date_expiration ? ` — expire le ${formaterDate(stockEnEdition.date_expiration)}` : '');
-  document.getElementById('reappro-expiration').value = stockEnEdition.date_expiration || '';
+}
+
+async function rafraichirQuantite() {
+  if (!idEdition) return;
+  try {
+    stockEnEdition = await api(`/api/stocks/${idEdition}`);
+    majTexteReappro();
+  } catch {
+    /* stock supprimé entre-temps */
+  }
 }
 
 formStock.addEventListener('submit', async (e) => {
@@ -142,11 +157,13 @@ document.getElementById('form-reappro').addEventListener('submit', async (e) => 
       body: JSON.stringify({ quantite, date_expiration: expiration, note }),
     });
     toast(`+${quantite} « ${stockEnEdition.nom} » ajouté au stock.`, 'succes');
-    setTimeout(() => { window.location.href = '/'; }, 800);
+    await rafraichirQuantite();
   } catch (err) {
     afficherErreur(err.message);
   }
 });
+
+window.addEventListener('stock-modifie', rafraichirQuantite);
 
 (async () => {
   await chargerCategories();

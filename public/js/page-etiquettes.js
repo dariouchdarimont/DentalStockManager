@@ -81,4 +81,6 @@ document.getElementById('btn-imprimer').addEventListener('click', async () => {
   window.print();
 });
 
+window.addEventListener('stock-modifie', charger);
+
 charger();
