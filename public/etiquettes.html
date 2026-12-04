@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Étiquettes — DentalStockManager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-gauche">
+      <a class="logo" href="/">🦷 DentalStockManager</a>
+      <nav>
+        <a href="/">Stocks</a>
+        <a href="/nouveau-stock.html">Nouveau stock</a>
+        <a href="/historique.html">Historique</a>
+        <a href="/etiquettes.html" class="actif">Étiquettes</a>
+      </nav>
+    </div>
+    <button id="btn-prendre" class="btn btn-prendre">PRENDRE ARTICLES</button>
+  </header>
+
+  <main class="contenu etroit">
+    <div class="barre-titre">
+      <h1>Impression d'étiquettes</h1>
+    </div>
+
+    <div class="carte">
+      <div class="barre-actions" style="margin-bottom:14px;">
+        <button id="btn-tout" class="btn btn-secondaire btn-petit">Tout sélectionner</button>
+        <button id="btn-aucun" class="btn btn-secondaire btn-petit">Tout désélectionner</button>
+        <span class="compteur-selection" id="compteur-selection"></span>
+      </div>
+
+      <div id="liste-etiquettes" class="liste-etiquettes"></div>
+      <div id="vide-etiquettes" class="vide masque">
+        Aucun stock enregistré. <a href="/nouveau-stock.html">Créer un premier stock</a> pour générer des étiquettes.
+      </div>
+
+      <div class="actions">
+        <button id="btn-imprimer" class="btn btn-principal">🖨 Imprimer la sélection (A4)</button>
+      </div>
+      <p class="aide" style="margin-top:12px;">
+        Chaque étiquette contient un QR code (étiquette 2D) lisible par le scanner.
+        Format A4 : 24 étiquettes par page (3 × 8).
+      </p>
+    </div>
+  </main>
+
+  <div id="zone-impression"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/page-etiquettes.js"></script>
+</body>
+</html>
