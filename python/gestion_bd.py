@@ -7,10 +7,19 @@ SQLite est intégré à Python : aucune compilation ni dépendance native.
 import os
 import re
 import sqlite3
+import sys
 from datetime import date, datetime
 
+
+def dossier_application():
+    """Dossier où lire/écrire : à côté de l'exe si compilé, sinon à côté du code."""
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
 DOSSIER_DONNEES = os.environ.get('DATA_DIR') or os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), 'data')
+    dossier_application(), 'data')
 
 CHEMIN_BD = os.path.join(DOSSIER_DONNEES, 'dentalstock.db')
 

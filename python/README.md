@@ -45,6 +45,20 @@ Depuis une tablette ou un autre PC du même réseau, ouvrir :
 - **Page Étiquettes** : impression A4 (24 étiquettes par page, 3 × 8).
 - **Export Excel** : classeur avec feuilles Stock et Historique.
 
+## Compilation en EXE (Windows, sans Python sur le PC d'utilisation)
+
+Sur un PC où Python est installé, double-cliquer sur `Compiler_EXE.bat`.
+La compilation prend 2 à 5 minutes et produit **`dist/DentalStockManager.exe`** :
+un fichier unique (~20 Mo) embarquant l'application et l'interface.
+
+- L'exe se lance par double-clic : **Python n'est plus nécessaire** sur le PC
+  qui l'utilise (idéal pour l'ordinateur de la réserve).
+- La base de données est créée automatiquement dans un dossier `data/` à côté
+  de l'exe — copier ce dossier pour sauvegarder ou déplacer l'installation.
+- Remarque : certains antivirus signalent faussement les exécutables PyInstaller
+  (faux positif connu). Ajoutez une exclusion si nécessaire.
+- Le port reste configurable : `set PORT=3001` avant de lancer l'exe.
+
 ## Stockage des données
 
 Les données sont stockées localement dans `data/dentalstock.db` (base SQLite

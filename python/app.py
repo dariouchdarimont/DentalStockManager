@@ -10,6 +10,7 @@ Démarrage :  python app.py  →  http://localhost:3001
 import io
 import os
 import re
+import sys
 from datetime import date
 
 from flask import Flask, Response, jsonify, request, send_from_directory
@@ -21,9 +22,16 @@ import gestion_bd as bd
 
 bd.initialiser()
 
+def dossier_public():
+    """Dossier public/ : décompressé de l'exe si compilé, sinon à côté du code."""
+    if getattr(sys, 'frozen', False):
+        return os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(sys.executable)), 'public')
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'public')
+
+
 app = Flask(
     __name__,
-    static_folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'public'),
+    static_folder=dossier_public(),
     static_url_path='',
 )
 
